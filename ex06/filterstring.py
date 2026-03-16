@@ -10,12 +10,9 @@ def check_input():
     """
 
     try:
-        assert len(sys.argv) == 3, \
-            "The program MUST recieve exactly 2 arguments\nSyntax:\n\
-                ---->def filterstring(S:str,N:int)"
+        assert not len(sys.argv) != 3
         text = str(sys.argv[1])
         number = int(sys.argv[2])
-        assert isinstance(number, int), "The second argument must be integer"
         forbidden_chars = [
             '!', '"', '#', '$', '%', '&', "'", '(',
             ')', '*', '+', ',', '-', '.', '/',
@@ -26,8 +23,8 @@ def check_input():
         assert not any(x in text for x in forbidden_chars), \
             "String cannot have punctuation or invisible characters"
         return text, number
-    except AssertionError as error:
-        print(error)
+    except (AssertionError, ValueError):
+        print("AssertionError: the arguments are bad")
         return 1
 
 
@@ -50,9 +47,10 @@ def main():
         Main function to call check_input and \
             print filtered list based on values S,N
     """
-
-    S, N = check_input()
-    print(filterstring(S, N))
+    result = check_input()
+    if (result != 1):
+        S, N = result
+        print(filterstring(S, N))
     return 0
 
 
