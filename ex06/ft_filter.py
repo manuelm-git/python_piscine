@@ -1,5 +1,7 @@
+import sys
 
-def ft_filter(function, iterable):
+
+def ft_filter(function, iterable) -> filter:
     """
         filter(function or None, iterable) --> filter object
 
@@ -25,13 +27,18 @@ def ft_filter(function, iterable):
         return None
 
 
-# def main():
-    # result = ft_filter(None, [0, 1, "", "hello", None])
-    # print(list(result))
+def main() -> int:
+    try:
+        result = ft_filter(None, [0, 1, "", "hello", None])
+        print(list(result))
 
-    # result2 = ft_filter(lambda x: x > 2, [1, 2, 3, 4])
-    # print(list(result2))
-    # print(ft_filter.__doc__)
+        result2 = ft_filter(lambda x: x > 2, [1, 2, 3, 4])
+        print(list(result2))
+        print(ft_filter.__doc__)
+        return 0
+    except Exception:
+        return 1
 
-# if __name__ == "__main__":
-#     main()
+
+if __name__ == "__main__":
+    sys.exit(main())

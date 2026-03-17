@@ -10,13 +10,13 @@ def whatis(argv) -> int:
         return 0
     try:
         n = int(argv[1])
-    except AssertionError:
+    except ValueError:
         print("AssertionError: argument is not an integer")
         return 1
     if (n % 2 == 0):
-        print('Im even.')
+        print('I\'m Even.')
     elif (n % 2 != 0):
-        print('Im odd.')
+        print('I\'m Odd.')
     return 0
 
 

@@ -10,8 +10,8 @@ def check_input():
     """
 
     try:
-        assert not len(sys.argv) != 3
-        text = str(sys.argv[1])
+        assert len(sys.argv) == 3
+        text = sys.argv[1]
         number = int(sys.argv[2])
         forbidden_chars = [
             '!', '"', '#', '$', '%', '&', "'", '(',
@@ -42,17 +42,21 @@ def filterstring(S: str, N: int) -> list:
     return result
 
 
-def main():
+def main() -> int:
     """
         Main function to call check_input and \
             print filtered list based on values S,N
     """
-    result = check_input()
-    if (result != 1):
-        S, N = result
-        print(filterstring(S, N))
-    return 0
+    try:
+        result = check_input()
+        if (result != 1):
+            S, N = result
+            print(filterstring(S, N))
+        return 0
+    except Exception:
+        print("Error")
+        return 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
